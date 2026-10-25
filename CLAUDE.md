@@ -64,7 +64,7 @@ Naměřené hodnoty z originálu (Playwright/Chromium proti v1 mirroru):
   Skripty patří do `static-web/assets/js/` (cookie lišta + GA: `cookies.js`).
   JSON-LD (`application/ld+json`) je datový blok a CSP mu nevadí.
 - HSTS je na 1 rok (`max-age=31536000`); certifikát se na
-  hostingu sám obnovuje, zvýšit na rok.
+  hostingu sám obnovuje (ověřeno 2026-10-25, platí do 2027-01-15).
 - Lokální `python3 -m http.server` hlavičky z `.htaccess` neposílá — CSP se takto neotestuje.
 
 ## Nedodělky / bezpečnost
