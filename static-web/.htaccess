@@ -7,7 +7,7 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
     # prohlizec si pamatuje, ze web bezi jen pres https. Zatim jen 1 den (86400 s) –
     # az bude jiste, ze se certifikat na hostingu sam obnovuje, zvysit na rok (31536000).
-    Header always set Strict-Transport-Security "max-age=86400"
+    Header always set Strict-Transport-Security "max-age=31536000"
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"

@@ -9,7 +9,8 @@ rezervační systém Amelia byl **záměrně vyřazen** (potvrzeno majitelem 202
 
 - `static-web/` — **finální statický web** (nasazovaná verze). 5 stránek: `/`, `/sluzby/`,
   `/ceniky/`, `/nase-provozovna/`, `/kontakt/` + `assets/` (css, js, fonty, obrázky),
-  `.htaccess`, `robots.txt`, `sitemap.xml`, `404.html`.
+  `.htaccess`, `robots.txt`, `sitemap.xml`, `404.html`,
+  `google68b27bff2dcc0949.html` (ověření Google Search Console — **nemazat**, jinak ověření propadne).
 - `m-studiobeauty-static.zip` — archiv `static-web/` k nahrání na hosting.
 - `m-studiobeauty-static-v1-wordpress-mirror.tar.gz` — **záloha původního webu**
   (wget mirror živého WordPressu vč. CSS/obrázků). Slouží jako reference vzhledu
@@ -62,7 +63,7 @@ Naměřené hodnoty z originálu (Playwright/Chromium proti v1 mirroru):
 - **Inline skripty jsou zakázané** — žádné `<script>…</script>` ani `onclick=""` v HTML.
   Skripty patří do `static-web/assets/js/` (cookie lišta + GA: `cookies.js`).
   JSON-LD (`application/ld+json`) je datový blok a CSP mu nevadí.
-- HSTS je zatím jen na 1 den (`max-age=86400`); po ověření, že se certifikát na
+- HSTS je na 1 rok (`max-age=31536000`); certifikát se na
   hostingu sám obnovuje, zvýšit na rok.
 - Lokální `python3 -m http.server` hlavičky z `.htaccess` neposílá — CSP se takto neotestuje.
 
@@ -72,3 +73,9 @@ Naměřené hodnoty z originálu (Playwright/Chromium proti v1 mirroru):
 - Po zrušení WP hostingu rotovat DB heslo (je v plaintextu ve `www/.../wp-config.php`)
 - E-mail `info@m-studiobeauty.cz` musí zůstat funkční i po snížení tarifu
 - Google Analytics `G-QL9HWX0Z2L` se načítá až po souhlasu v cookie liště
+
+## Kanban úkolů (Vikunja na macserveru)
+
+Úkoly Honzy i agentů jsou ve Vikunje (http://192.168.68.151:3456), projekt **Webovky**. Nástroj `vk` (`~/.local/bin/vk`, jen na macserveru). Na začátku session: `vk list "Webovky" agenta` a `vk list "Webovky" čeká`.
+Berou se jen karty ze sloupce „Připraveno pro agenta"; před prací přesunout do „Agent pracuje" a po dokončení do „Čeká na mě" s komentářem (co, kde, jak ověřeno). Nové nápady a nalezené problémy do Inboxu (`vk add`).
+Celá pravidla: `/home/nofak/Development-moje/napady/kanban-navod-pro-agenty.md`.
