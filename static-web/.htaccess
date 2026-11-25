@@ -5,8 +5,8 @@ ErrorDocument 404 /404.html
 
 # bezpecnostni hlavicky
 <IfModule mod_headers.c>
-    # prohlizec si pamatuje, ze web bezi jen pres https. Zatim jen 1 den (86400 s) –
-    # az bude jiste, ze se certifikat na hostingu sam obnovuje, zvysit na rok (31536000).
+    # prohlizec si pamatuje, ze web bezi jen pres https (1 rok; certifikat se na hostingu
+    # obnovuje sam, overeno 2026-10-25).
     Header always set Strict-Transport-Security "max-age=31536000"
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
@@ -28,13 +28,13 @@ RewriteCond %{HTTP_HOST} !^www\.m-studiobeauty\.cz$ [NC]
 RewriteRule ^(.*)$ https://www.m-studiobeauty.cz/$1 [R=301,L]
 
 # zrusene stranky rezervacniho systemu
-Redirect 301 /panel-zakaznika/ https://www.m-studiobeauty.cz/kontakt/
-Redirect 301 /panel-masera/ https://www.m-studiobeauty.cz/kontakt/
+# (pres RewriteRule, ne Redirect – direktivy mod_alias na Wedosu nefunguji, vracely 404)
+RewriteRule ^panel-(zakaznika|masera)/?$ https://www.m-studiobeauty.cz/kontakt/ [R=301,L]
 
 # stare wordpress obrazky -> nova slozka assets
-RedirectMatch 301 ^/wp-content/uploads/2025/04/Cenik-procedur.*$ /assets/img/cenik-procedur-848.jpg
-RedirectMatch 301 ^/wp-content/uploads/2025/04/Cenik-pernamentky.*$ /assets/img/cenik-permanentky-848.jpg
-RedirectMatch 301 ^/wp-content/.*$ /
+RewriteRule ^wp-content/uploads/2025/04/Cenik-procedur /assets/img/cenik-procedur-848.jpg [R=301,L]
+RewriteRule ^wp-content/uploads/2025/04/Cenik-pernamentky /assets/img/cenik-permanentky-848.jpg [R=301,L]
+RewriteRule ^wp-content/ / [R=301,L]
 
 <IfModule mod_expires.c>
     ExpiresActive On
