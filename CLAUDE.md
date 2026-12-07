@@ -74,8 +74,8 @@ Naměřené hodnoty z originálu (Playwright/Chromium proti v1 mirroru):
 - E-mail `info@m-studiobeauty.cz` musí zůstat funkční i po snížení tarifu
 - Google Analytics `G-QL9HWX0Z2L` se načítá až po souhlasu v cookie liště
 
-## Kanban úkolů (Vikunja na macserveru)
+## Kanban úkolů (macserver)
 
-Úkoly Honzy i agentů jsou ve Vikunje (http://192.168.68.151:3456), projekt **Webovky**. Nástroj `vk` (`~/.local/bin/vk`, jen na macserveru). Na začátku session: `vk list "Webovky" agenta` a `vk list "Webovky" čeká`.
+Úkoly Honzy i agentů jsou v Kanbanu (http://192.168.68.151:8075), projekt **Webovky**. Nástroj `vk` (`~/.local/bin/vk`, jen na macserveru). Na začátku session: `vk list "Webovky" agenta` a `vk list "Webovky" čeká`.
 Berou se jen karty ze sloupce „Připraveno pro agenta"; před prací přesunout do „Agent pracuje" a po dokončení do „Čeká na mě" s komentářem (co, kde, jak ověřeno). Nové nápady a nalezené problémy do Inboxu (`vk add`).
 Celá pravidla: `/home/nofak/Development-moje/napady/kanban-navod-pro-agenty.md`.
